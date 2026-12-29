@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "file": "tr_socialtf_model.pth",
+      "run": "tr_socialtf",
+      "sha256": "a71a5ed832b145bd5010560d43344f220f82336d567939e8e2acc13e0c271fe2",
+      "mb": 0.8
+    }
+  ]
+}
