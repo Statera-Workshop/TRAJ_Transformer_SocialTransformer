@@ -10,7 +10,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| Social Transformer (agent-time attention) | `prediction.trajectory_forecast` | supervised | from_scratch, S budget | fail(below_min) | -0.000 | 0 / 1 |
+| Social Transformer (agent-time attention) | `prediction.trajectory_forecast` | supervised | from_scratch, S budget | fail(below_min) | -0.000 | 0 / 5 |
 
 ## Method
 
@@ -29,6 +29,12 @@ Value: skill = 1 - ADE / ADE of constant velocity (one prediction per agent; hig
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
 | 777 | `tr_socialtf` | -0.000 | 0.000 | 0.000 | 0.734 -> 0.283 | fail(below_min) |
+| 778 | `tr_socialtf_s778` | -0.108 | 0.000 | 0.000 | 0.761 -> 0.260 | fail(below_min) |
+| 779 | `tr_socialtf_s779` | -0.048 | 0.000 | 0.000 | 0.775 -> 0.243 | fail(below_min) |
+| 780 | `tr_socialtf_s780` | -0.077 | 0.000 | 0.000 | 0.763 -> 0.252 | fail(below_min) |
+| 781 | `tr_socialtf_s781` | -0.067 | 0.000 | 0.000 | 0.744 -> 0.262 | fail(below_min) |
+
+All 5 finished seeds: mean -0.060, range -0.108 - -0.000 (failed runs included).
 
 ![training loss](curve.png)
 
@@ -55,6 +61,10 @@ Value: skill = 1 - ADE / ADE of constant velocity (one prediction per agent; hig
 **This method did not pass the S rule here (seed 777).** The failed runs are published as they are:
 
 - seed 777 (`tr_socialtf`): fail(below_min) - -0.0004574016565332961 < 1e-06
+- seed 778 (`tr_socialtf_s778`): fail(below_min) - -0.10811311028905135 < 1e-06
+- seed 779 (`tr_socialtf_s779`): fail(below_min) - -0.04772164538895329 < 1e-06
+- seed 780 (`tr_socialtf_s780`): fail(below_min) - -0.0774551920388098 < 1e-06
+- seed 781 (`tr_socialtf_s781`): fail(below_min) - -0.06655109676493387 < 1e-06
 
 If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
